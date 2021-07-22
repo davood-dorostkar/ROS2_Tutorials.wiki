@@ -21,12 +21,12 @@ ros2 pkg create --build-type ament_cmake my_package --dependencies rclcpp
 ros2 pkg list
 ```
 ***
-### Build the workspace
-build the whole workspace (you should be at the root of workspace):
+### Compile the workspace
+Compile the whole workspace (you should be at the root of workspace):
 ```
 colcon build
 ```
-or build a specific package:
+or Compile a specific package:
 ```
 colcon build --select-packages <package name>
 ```
