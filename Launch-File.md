@@ -24,7 +24,10 @@ Add your executable file name (which is defined in the launch file) to `setup.py
             'simple = my_package.simple:main'
         ],
 ```
-Here we have: <exe name> = <package name>.<exe file>:<function to be run> <br>
+Which is: 
+```
+<exe name> = <package name>.<exe file>:<function to be run>
+```
 Also define your launch files by adding this: 
 ```
 (os.path.join('share', package_name), glob('launch/*.launch.py'))
