@@ -1,6 +1,12 @@
 ### Make a node
 Put your executables inside `pkg/pkg` folder.
 ***
+### Init and stop nodes
+```
+rclpy.init(args=args)
+rclpy.shutdown()
+```
+***
 ### Structure
 ```
 import rclpy
