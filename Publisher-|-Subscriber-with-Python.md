@@ -7,12 +7,11 @@ rclpy.init(args=args)
 rclpy.shutdown()
 ```
 ***
-### Make a node
-Create the node as a class:
+### Create the node as a class
 ```
 class SimplePublisher(Node):
 ```
-Instantiate the node:
+### Instantiate the node
 ```
 simple_publisher = SimplePublisher()
 ```
@@ -20,7 +19,7 @@ simple_publisher = SimplePublisher()
 ```
 rclpy.spin(simple_publisher)
 ```
-Delete the node:
+### Delete the node
 ```
 simple_publisher.destroy_node()
 ```
@@ -30,31 +29,35 @@ In the constructor `__init__`, initialize the node with a name:
 ```
 super().__init__('simple_publisher')
 ```
-Define a publisher:
+### Define a publisher
 ```
 self.publisher_ = self.create_publisher(Twist, 'cmd_vel', 10)
 ```
-Execution interval:
+### Execution interval
 ```
 self.timer = self.create_timer(timer_period, self.timer_callback)
 ```
 ***
-### Messages
-Make a message:
+### Make a message
 ```
 msg = Twist()
 ```
-Write to a message:
+### Write to a message
 ```
 msg.linear.x = 0.5
 ```
-Publish a message:
+### Publish a message
 ```
 self.publisher_.publish(msg)
 ```
-Print to terminal:
+### Print to terminal
+For a detailed data log:
 ```
 self.get_logger().info('Publishing: "%s"' % msg)
+```
+or simply
+```
+print(msg)
 ```
 ***
 ### Simple Structure
