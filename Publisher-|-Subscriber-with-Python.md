@@ -1,7 +1,7 @@
 ### Create executable
 Put your executables inside `pkg/pkg` folder.
 ***
-### Init and stop nodes
+### Start and stop communication
 ```
 rclpy.init(args=args)
 rclpy.shutdown()
@@ -12,6 +12,20 @@ Create the node as a class:
 ```
 class SimplePublisher(Node):
 ```
+Instantiate the node:
+```
+simple_publisher = SimplePublisher()
+```
+### Handle `Ctrl+C`
+```
+rclpy.spin(simple_publisher)
+```
+Delete the node:
+```
+simple_publisher.destroy_node()
+```
+***
+### Inside the node class
 In the constructor `__init__`, initialize the node with a name:
 ```
 super().__init__('simple_publisher')
@@ -24,6 +38,8 @@ Execution interval:
 ```
 self.timer = self.create_timer(timer_period, self.timer_callback)
 ```
+***
+### Messages
 Make a message:
 ```
 msg = Twist()
@@ -40,20 +56,8 @@ Print to terminal:
 ```
 self.get_logger().info('Publishing: "%s"' % msg)
 ```
-Instantiate the node:
-```
-simple_publisher = SimplePublisher()
-```
-### Handle `Ctrl+C`
-```
-rclpy.spin(simple_publisher)
-```
-Delete the node:
-```
-simple_publisher.destroy_node()
-```
 ***
-### Structure
+### Simple Structure
 ```
 import rclpy
 from rclpy.node import Node
