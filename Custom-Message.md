@@ -31,3 +31,21 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 
 <member_of_group>rosidl_interface_packages</member_of_group>
 ```
+***
+### In other packages using this custom message
+In `package.xml`:
+```
+<exec_depend>custom_interfaces</exec_depend>
+```
+Then import like:
+```
+from custom_interfaces.msg import Age
+```
+*** 
+### Compile and Source
+```
+colcon build
+```
+```
+source install/setup.py
+```
