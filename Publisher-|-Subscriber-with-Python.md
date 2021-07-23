@@ -1,5 +1,12 @@
 ### Create executable
 Put your executables inside `pkg/pkg` folder.
+### Define executable
+In the `setup.py`:
+```
+    entry_points={
+        "console_scripts": ["simple = my_package.simple:main"],
+    },
+```
 ***
 ### Start and stop communication
 ```
