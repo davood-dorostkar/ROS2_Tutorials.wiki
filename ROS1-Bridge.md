@@ -1,3 +1,5 @@
+### At the moment ROS bridge works only for C++
+***
 ### Run the Bridge
 In the first terminal:
 ```
